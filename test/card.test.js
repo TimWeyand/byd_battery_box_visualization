@@ -206,3 +206,37 @@ test('card takes the product names from hass.devices without fetching the device
   assert.deepEqual(page.errors, []);
   await page.close();
 });
+
+test('card: an update without changes of the shown values changes nothing in the headers', async () => {
+  const fx = load('new_simulated_hvm_2x4_de');
+  const page = await mount(fx);
+  const result = await page.evaluate(async () => {
+    const card = window.card;
+    let bmuCalls = 0;
+    const orig = card._discoverBMU.bind(card);
+    card._discoverBMU = () => { bmuCalls++; return orig(); };
+    const system = card.shadowRoot.querySelector('byd-battery-system');
+    const headers = [1, 2].map((i) => system.getTower(i)._header.shadowRoot);
+    const muts = [];
+    const obs = new MutationObserver((l) => muts.push(...l.map((m) => `${m.type}:${m.target.id || m.target.className || m.target.nodeName}`)));
+    for (const h of headers) obs.observe(h, { subtree: true, childList: true, attributes: true, characterData: true });
+    let rects = 0;
+    const rect = Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect = function () { rects++; return rect.call(this); };
+    // an entity of the box is updated with the same values (new last_updated)
+    const soc = Object.keys(window.states).find((k) => k.endsWith('_1_ladezustand'));
+    const renders = [];
+    const r = card._render.bind(card);
+    card._render = () => { renders.push(1); r(); };
+    for (let i = 0; i < 6; i++) card.hass = window.makeHass({ ...window.states, [soc]: { ...window.states[soc], last_updated: `u${i}` } });
+    await new Promise((res) => setTimeout(res, 1500));
+    obs.disconnect();
+    Element.prototype.getBoundingClientRect = rect;
+    return { muts, rects, renders: renders.length, bmuCalls };
+  });
+  assert.ok(result.renders >= 6, `card rendered ${result.renders} times`);
+  assert.deepEqual(result.muts, []);
+  assert.equal(result.rects, 0);
+  assert.equal(result.bmuCalls, result.renders);
+  await page.close();
+});

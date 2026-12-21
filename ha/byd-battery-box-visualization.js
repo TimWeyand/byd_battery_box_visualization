@@ -180,7 +180,7 @@ class BYDBatteryBoxVisualization extends HTMLElement {
     let vMax = cfgVMax !== undefined ? cfgVMax : histVMax;
     if (cfgVMax === undefined){
       // Cap to 3500 mV, or to BMU cell voltage max (if >3.5V)
-      const bmuCapV = Number(this._discoverBMU().cellMaxV || 0);
+      const bmuCapV = Number(bmu.cellMaxV || 0);
       const capMV = Math.max(3500, (bmuCapV > 3.5 ? Math.round(bmuCapV*1000) : 0));
       if (capMV > 0) vMax = Math.min(vMax, capMV);
     }

@@ -131,9 +131,9 @@ export class BatteryHeader extends HTMLElement {
   setUIMeta(v){ const s = v??''; if (this._uiMeta !== s) { this._uiMeta = s; this._markDirty(); } }
   setStateOfCharge(v){ const n = Number(v)||0; if (this._soc !== n) { this._soc = n; this._markDirty(); } }
   setStateOfHealth(v){ const n = Number(v)||0; if (this._soh !== n) { this._soh = n; this._markDirty(); } }
-  setTowerCapacityWh(v){ this._towerCapacityWh = Number(v)||0; this._updateCapacity(); this._applyResponsive(); }
-  setEstimate(text){ this._etaText = text||''; this._updateETA(); }
-  setProductName(name){ this._productName = name || ''; this._updateProductName(); }
+  setTowerCapacityWh(v){ const n = Number(v)||0; if (this._towerCapacityWh === n) return; this._towerCapacityWh = n; this._updateCapacity(); this._applyResponsive(); }
+  setEstimate(text){ const s = text||''; if (this._etaText === s) return; this._etaText = s; this._updateETA(); }
+  setProductName(name){ const s = name || ''; if (this._productName === s) return; this._productName = s; this._updateProductName(); }
   // Programmatic view setter (does not emit events)
   setView(view){
     const v = view === 'temperature' ? 'temperature' : 'voltage';
@@ -166,31 +166,39 @@ export class BatteryHeader extends HTMLElement {
     // If already built once, patch only dynamic parts
     const wrap = r.querySelector('.battery-tower');
     if (wrap){
-      wrap.className = `battery-tower ${cls}`;
+      // Write only what changed: every write makes the browser compute
+      // styles and layout of the header again
+      const setProp = (el, prop, value)=>{ if (el && el[prop] !== value) el[prop] = value; };
+      const setStyle = (el, prop, value)=>{ if (el && el.style[prop] !== value) el.style[prop] = value; };
+      setProp(wrap, 'className', `battery-tower ${cls}`);
       const header = r.querySelector('.header');
       if (header){
-        header.classList.toggle('charge', this._bmuPower < 0);
-        header.classList.toggle('discharge', this._bmuPower > 0);
+        if (header.classList.contains('charge') !== (this._bmuPower < 0)) header.classList.toggle('charge', this._bmuPower < 0);
+        if (header.classList.contains('discharge') !== (this._bmuPower > 0)) header.classList.toggle('discharge', this._bmuPower > 0);
       }
       const unitBtn = r.getElementById('unit');
       const tBtn = r.getElementById('temp');
       const viewBtn = r.getElementById('viewmode');
-      if (unitBtn) { unitBtn.className = unitClass; unitBtn.style.display = this._showVTToggle ? '' : 'none'; }
-      if (tBtn) { tBtn.className = tempClass; tBtn.style.display = this._showVTToggle ? '' : 'none'; }
-      if (viewBtn) viewBtn.style.display = this._showViewToggle ? '' : 'none';
+      if (unitBtn) { setProp(unitBtn, 'className', unitClass); setStyle(unitBtn, 'display', this._showVTToggle ? '' : 'none'); }
+      if (tBtn) { setProp(tBtn, 'className', tempClass); setStyle(tBtn, 'display', this._showVTToggle ? '' : 'none'); }
+      setStyle(viewBtn, 'display', this._showViewToggle ? '' : 'none');
       const infoEl = r.getElementById('header_information');
-      if (infoEl) { infoEl.innerHTML = infoText; infoEl.style.display = this._enabledHeaderInfoKeys().length ? '' : 'none'; infoEl.style.cursor = this._enabledHeaderInfoKeys().length>1 ? 'pointer' : 'default'; }
-      const pBox = r.querySelector('.power'); if (pBox) pBox.style.display = (this._showPower || (this._showETA && !!this._etaText)) ? '' : 'none';
-      const pLblEl = r.querySelector('.power .p-label'); if (pLblEl) { pLblEl.textContent = pLabel; pLblEl.style.display = this._showPower ? '' : 'none'; }
-      const pValEl = r.querySelector('.power .p-value'); if (pValEl) { pValEl.textContent = pValue; pValEl.style.display = this._showPower ? '' : 'none'; }
-      const pEtaEl = r.querySelector('.power .p-eta'); if (pEtaEl) pEtaEl.style.display = (this._showETA && !!this._etaText) ? '' : 'none';
-      const fill = r.querySelector('.soc .fill'); if (fill) fill.style.width = `${Math.max(0,Math.min(100,this._soc))}%`;
-      const lab = r.querySelector('.soc .label'); if (lab) lab.textContent = `${(Number(this._soc)||0).toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})}%`;
-      const cap = r.getElementById('capacity'); if (cap) cap.style.display = this._showProductCapacity ? '' : 'none';
-      const logo = r.querySelector('.logo'); if (logo) logo.classList.toggle('nobrandInformation', !this._showProductCapacity);
-      const prod = r.getElementById('productname'); if (prod) prod.style.display = this._showProductCapacity ? '' : 'none';
-      const unitLbl = r.getElementById('unit'); if (unitLbl) unitLbl.textContent = this._displayUnit;
-      const viewLbl = r.getElementById('viewmode'); if (viewLbl) viewLbl.textContent = (this._moduleView==='minimal'?'Minimal':(this._moduleView==='none'?'No Data':'Detailed'));
+      if (infoEl) {
+        if (infoEl._html !== infoText) { infoEl.innerHTML = infoText; infoEl._html = infoText; }
+        setStyle(infoEl, 'display', this._enabledHeaderInfoKeys().length ? '' : 'none');
+        setStyle(infoEl, 'cursor', this._enabledHeaderInfoKeys().length>1 ? 'pointer' : 'default');
+      }
+      setStyle(r.querySelector('.power'), 'display', (this._showPower || (this._showETA && !!this._etaText)) ? '' : 'none');
+      const pLblEl = r.querySelector('.power .p-label'); setProp(pLblEl, 'textContent', pLabel); setStyle(pLblEl, 'display', this._showPower ? '' : 'none');
+      const pValEl = r.querySelector('.power .p-value'); setProp(pValEl, 'textContent', pValue); setStyle(pValEl, 'display', this._showPower ? '' : 'none');
+      setStyle(r.querySelector('.power .p-eta'), 'display', (this._showETA && !!this._etaText) ? '' : 'none');
+      setStyle(r.querySelector('.soc .fill'), 'width', `${Math.max(0,Math.min(100,this._soc))}%`);
+      setProp(r.querySelector('.soc .label'), 'textContent', `${(Number(this._soc)||0).toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})}%`);
+      setStyle(r.getElementById('capacity'), 'display', this._showProductCapacity ? '' : 'none');
+      const logo = r.querySelector('.logo'); if (logo && logo.classList.contains('nobrandInformation') !== !this._showProductCapacity) logo.classList.toggle('nobrandInformation', !this._showProductCapacity);
+      setStyle(r.getElementById('productname'), 'display', this._showProductCapacity ? '' : 'none');
+      setProp(r.getElementById('unit'), 'textContent', this._displayUnit);
+      setProp(r.getElementById('viewmode'), 'textContent', (this._moduleView==='minimal'?'Minimal':(this._moduleView==='none'?'No Data':'Detailed')));
       this._updateETA();
       this._applyResponsive();
       this._updateProductName();
@@ -238,7 +246,8 @@ export class BatteryHeader extends HTMLElement {
     const r = this.shadowRoot; if (!r) return;
     const info = r.getElementById('header_information');
     const w = this.getBoundingClientRect().width || 0;
-    if (info) info.style.display = (w < 300 || this._enabledHeaderInfoKeys().length===0) ? 'none' : '';
+    const display = (w < 300 || this._enabledHeaderInfoKeys().length===0) ? 'none' : '';
+    if (info && info.style.display !== display) info.style.display = display;
   }
 
   _setupResizeObserver(){
@@ -291,12 +300,15 @@ export class BatteryHeader extends HTMLElement {
   setHeaderInformation(opts){
     if (opts && typeof opts === 'object'){
       // Preserve the currently displayed info across updates from HA
-      const prevKey = this._currentHeaderKey();
-      this._headerInfo = {
+      const next = {
         default: opts.default || 'versions',
         show: opts.show || this._headerInfo.show,
         payload: opts.payload || this._headerInfo.payload
       };
+      // The card sends this on every update: render only when it changed
+      if (JSON.stringify(next) === JSON.stringify(this._headerInfo)) return;
+      const prevKey = this._currentHeaderKey();
+      this._headerInfo = next;
       // Recompute index so that the previously visible key stays visible if still enabled
       const keys = this._enabledHeaderInfoKeys();
       const def = this._headerInfo.default || 'versions';
@@ -339,15 +351,18 @@ export class BatteryHeader extends HTMLElement {
     const r = this.shadowRoot; if (!r) return;
     const el = r.getElementById('eta');
     if (el){
-      el.textContent = this._etaText || '';
-      el.style.display = (this._showETA && !!this._etaText) ? '' : 'none';
+      const text = this._etaText || '';
+      const display = (this._showETA && !!this._etaText) ? '' : 'none';
+      if (el.textContent !== text) el.textContent = text;
+      if (el.style.display !== display) el.style.display = display;
     }
   }
 
   _updateProductName(){
     const r = this.shadowRoot; if (!r) return;
     const el = r.getElementById('productname');
-    if (el){ el.textContent = this._productName || ''; }
+    const text = this._productName || '';
+    if (el && el.textContent !== text){ el.textContent = text; }
   }
 }
 
