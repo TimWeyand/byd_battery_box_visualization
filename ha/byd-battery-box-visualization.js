@@ -489,7 +489,7 @@ class BYDBatteryBoxVisualization extends HTMLElement {
 
 // Registry helpers for reading device model (to show product name)
 BYDBatteryBoxVisualization.prototype._ensureRegistries = async function(){
-  if (this._entities && this._devices) return;
+  if (this._entities && (this._devices || this._hass?.devices)) return;
 
   // Validate hass and callWS availability
   if (!this._hass) {
@@ -518,7 +518,8 @@ BYDBatteryBoxVisualization.prototype._loadRegistries = async function(){
   this._registryFetched = Date.now();
   try {
     const entitiesResponse = await this._hass.callWS({type:'config/entity_registry/list'});
-    const devicesResponse = await this._hass.callWS({type:'config/device_registry/list'});
+    // The frontend has the devices already (hass.devices); fetch them only without
+    const devicesResponse = this._hass.devices ? undefined : await this._hass.callWS({type:'config/device_registry/list'});
 
     // Validate responses are arrays before assigning
     if (Array.isArray(entitiesResponse)) {
@@ -530,6 +531,8 @@ BYDBatteryBoxVisualization.prototype._loadRegistries = async function(){
 
     if (Array.isArray(devicesResponse)) {
       this._devices = devicesResponse;
+    } else if (devicesResponse === undefined) {
+      this._devices = null;
     } else {
       console.warn('[BYD] _ensureRegistries: devices response is not an array', typeof devicesResponse);
       this._devices = [];
@@ -542,12 +545,14 @@ BYDBatteryBoxVisualization.prototype._loadRegistries = async function(){
   }
 };
 BYDBatteryBoxVisualization.prototype._getModelForEntityId = function(entityId){
-  if (!entityId || !Array.isArray(this._entities) || !Array.isArray(this._devices)) return '';
-  const ent = this._entities.find(e=> e?.entity_id === entityId);
-  if (!ent) return '';
-  const dev = this._devices.find(d=> d?.id === ent.device_id);
-  const model = dev?.model || dev?.model_id || '';
-  return model || '';
+  if (!entityId) return '';
+  // hass.entities and hass.devices of the frontend first, then the registry lists
+  const deviceId = this._hass?.entities?.[entityId]?.device_id
+    ?? (Array.isArray(this._entities) ? this._entities.find(e=> e?.entity_id === entityId)?.device_id : undefined);
+  if (!deviceId) return '';
+  const dev = this._hass?.devices?.[deviceId]
+    ?? (Array.isArray(this._devices) ? this._devices.find(d=> d?.id === deviceId) : undefined);
+  return dev?.model || dev?.model_id || '';
 };
 BYDBatteryBoxVisualization.prototype._applyProductNames = async function(towers, count){
   try{

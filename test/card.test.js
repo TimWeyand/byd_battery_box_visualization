@@ -177,3 +177,32 @@ test('card shows the data of the first update of Home Assistant', async () => {
   assert.deepEqual(page.errors, []);
   await page.close();
 });
+
+test('card takes the product names from hass.devices without fetching the device registry', async () => {
+  const fx = load('new_simulated_hvm_2x4_de');
+  const page = await browser.page();
+  await page.evaluate((fx) => {
+    const card = document.createElement('byd-battery-box-visualization');
+    card.setConfig(card.constructor.getStubConfig());
+    document.body.appendChild(card);
+    window.wsCalls = [];
+    // as the frontend has them: display entries of entities and devices
+    const entities = Object.fromEntries(fx.entities.map((e) => [e.entity_id, { entity_id: e.entity_id, device_id: e.device_id, platform: e.platform }]));
+    const devices = Object.fromEntries(fx.devices.map((d) => [d.id, d]));
+    card.hass = {
+      states: fx.states, entities, devices,
+      callWS: async (msg) => {
+        window.wsCalls.push(msg.type);
+        if (msg.type === 'config/entity_registry/list') return fx.entities;
+        throw new Error(`unexpected ${msg.type}`);
+      },
+    };
+    window.card = card;
+  }, fx);
+  await page.waitForTimeout(1500);
+  const s = await shown(page);
+  assert.deepEqual(s.towers, [1, 2].map((n) => expectedTower(fx, n)));
+  assert.deepEqual(await page.evaluate(() => window.wsCalls), ['config/entity_registry/list']);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
