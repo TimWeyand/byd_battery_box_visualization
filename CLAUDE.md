@@ -46,7 +46,8 @@ byd_battery_box_visualization/
 │   ├── battery-module.js       # Zellen-Visualisierung (PERFORMANCE-KRITISCH)
 │   └── battery-stand.js        # Dekorativer Ständer
 ├── ha/
-│   └── byd-battery-box-visualization.js  # HA Card Wrapper + Editor
+│   ├── byd-battery-box-visualization.js  # HA Card Wrapper + Editor
+│   └── entity-resolver.js      # Findet die Entitäten der Integration (unique_id)
 ├── styles/
 │   └── battery.css             # Shared Styles
 ├── scripts/
@@ -54,7 +55,9 @@ byd_battery_box_visualization/
 ├── build/
 │   └── bundle-entry.js         # Entry Point für Build
 ├── test/
-│   └── index.html              # Standalone Demo
+│   ├── index.html              # Standalone Demo
+│   ├── *.test.js               # Automatische Tests (npm test)
+│   └── fixtures/               # Registry + States echter Installationen
 ├── byd-battery-box-visualization.js  # GEBÜNDELTES OUTPUT (für HACS)
 ├── hacs.json                   # HACS Konfiguration
 ├── package.json                # Version & Dependencies
@@ -66,6 +69,7 @@ byd_battery_box_visualization/
 ```bash
 npm install      # Dependencies installieren
 npm run build    # Bundle erstellen
+npm test         # Tests (card.test.js braucht Playwright, siehe README)
 ```
 
 Das Build-Script (`scripts/build.js`):
@@ -78,22 +82,31 @@ Das Build-Script (`scripts/build.js`):
 
 ## Sensor-Mapping (byd_battery_box → Visualization)
 
-| byd_battery_box Sensor | Visualization Verwendung |
-|------------------------|-------------------------|
-| `sensor.bmu_power` | Header Power-Anzeige |
-| `sensor.bmu_version` | Header Info |
-| `sensor.bms_version` | Header Info |
-| `sensor.total_capacity` | ETA Berechnung |
-| `sensor.bms_X_cells_average_voltage` | Tower Discovery + Zellen-Daten |
-| `sensor.bms_X_max_history_cell_voltage` | Chart Max + Zellen-History |
-| `sensor.bms_X_min_history_cell_voltage` | Chart Min + Zellen-History |
-| `sensor.bms_X_cells_average_temperature` | Temperatur-View |
-| `sensor.bms_X_cells_balancing` | Balancing-Indikator (blaue Zellen) |
-| `sensor.bms_X_state_of_charge` | SoC Anzeige |
-| `sensor.bms_X_state_of_health` | Header Info |
-| `sensor.bms_X_charge_total_energy` | Header Info |
-| `sensor.bms_X_discharge_total_energy` | Header Info |
-| `sensor.bms_X_efficiency` | Header Info |
+Die Entity-IDs unterscheiden sich je nach Release und Sprache der Integration
+(0.1.x: `sensor.bms_1_cells_average_voltage`; neue Einträge ab 0.2.0:
+`sensor.<titel>_battery_management_system_1_<übersetzter name>`).
+`ha/entity-resolver.js` findet die Entitäten deshalb über die `unique_id` der
+Entity-Registry (`bydb_<key>` bzw. `bydb_<serial>_<key>`, Tower:
+`bms<n>_<key>`); ohne Registry über die englischen Entity-IDs. Die Tabelle
+zeigt die Entity-IDs von 0.1.x und den Key der unique_id.
+
+| Key (unique_id) | byd_battery_box Sensor (0.1.x) | Visualization Verwendung |
+|---|---|---|
+| `power` | `sensor.bmu_power` | Header Power-Anzeige |
+| `bmu_v` / `bmu_v_A` | `sensor.bmu_version` / `sensor.bmu_version_a` | Header Info |
+| `bms_v` | `sensor.bms_version` | Header Info |
+| `capacity` | `sensor.total_capacity` | ETA Berechnung |
+| `max_cell_v` | `sensor.bmu_cell_voltage_max` | Chart-Obergrenze |
+| `bmsX_avg_c_v` | `sensor.bms_X_cells_average_voltage` | Tower Discovery + Zellen-Daten |
+| `bmsX_max_history_cell_voltage` | `sensor.bms_X_max_history_cell_voltage` | Chart Max + Zellen-History |
+| `bmsX_min_history_cell_voltage` | `sensor.bms_X_min_history_cell_voltage` | Chart Min + Zellen-History |
+| `bmsX_avg_c_t` | `sensor.bms_X_cells_average_temperature` | Temperatur-View |
+| `bmsX_balancing_qty` | `sensor.bms_X_cells_balancing` | Balancing-Indikator (blaue Zellen) |
+| `bmsX_soc` | `sensor.bms_X_state_of_charge` | SoC Anzeige |
+| `bmsX_soh` | `sensor.bms_X_state_of_health` | Header Info |
+| `bmsX_charge_lfte` | `sensor.bms_X_charge_total_energy` | Header Info |
+| `bmsX_discharge_lfte` | `sensor.bms_X_discharge_total_energy` | Header Info |
+| `bmsX_efficiency` | `sensor.bms_X_efficiency` | Header Info |
 
 ## Performance-Optimierungen (v0.0.6)
 

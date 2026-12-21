@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- **Fix**: Entities of the integration are found on new installations of byd_battery_box 0.2.0 and 0.3.0 (entity IDs like `sensor.byd_battery_box_battery_management_system_1_cells_average_voltage`, also in other languages) and after renaming entities: the card looks them up by their unique ID in the entity registry. Installations of 0.1.x keep working unchanged.
+- **Tests**: Automated tests of the entity discovery and the card (`npm test`), run in CI.
+
 ## 0.0.6 — Performance, CI/CD & Memory Management
 - **Performance**: Major performance improvements for dashboards with many battery modules (8+)
   - Debounced rendering: Max 2 updates/second instead of immediate render on every data change
