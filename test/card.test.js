@@ -1,48 +1,22 @@
 // Tests of the bundled card (byd-battery-box-visualization.js) in Chromium with
 // the entity registry and states of real installations (test/fixtures).
-// Needs Playwright: npm install --no-save playwright && npx playwright install chromium
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { createServer } from 'node:http';
+import { startBrowser } from './helpers/browser.js';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
-const BUNDLE = readFileSync(new URL('../byd-battery-box-visualization.js', import.meta.url), 'utf8');
 const load = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url)));
 const SERIAL = 'P030XXXXXXXXXXXXXXX';
 const byKey = (fx, key) => fx.entities.find((e) => e.unique_id.replace(`bydb_${SERIAL}_`, 'bydb_') === `bydb_${key}`)?.entity_id;
 
-// The bundle uses import.meta.url: serve it over HTTP
-let browser, server, origin;
-before(async () => {
-  server = createServer((req, res) => {
-    if (req.url === '/card.js') {
-      res.writeHead(200, { 'content-type': 'text/javascript' });
-      res.end(BUNDLE);
-    } else {
-      res.writeHead(200, { 'content-type': 'text/html' });
-      res.end('<!DOCTYPE html><html><body></body></html>');
-    }
-  });
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  origin = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser?.close();
-  server?.close();
-});
+let browser;
+before(async () => { browser = await startBrowser(); });
+after(async () => { await browser?.close(); });
 
 // Mount the card with the states (and registry, unless withRegistry is false)
 // of a fixture; returns the page with window.card
 async function mount(fx, { withRegistry = true } = {}) {
-  const page = await browser.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`${origin}/`);
-  await page.addScriptTag({ type: 'module', url: '/card.js' });
-  await page.waitForFunction(() => customElements.get('byd-battery-box-visualization'), null, { timeout: 10000 });
+  const page = await browser.page();
   await page.evaluate(({ fx, withRegistry }) => {
     const card = document.createElement('byd-battery-box-visualization');
     card.setConfig(card.constructor.getStubConfig());
@@ -62,15 +36,9 @@ async function mount(fx, { withRegistry = true } = {}) {
     card.hass = window.makeHass(window.states);
     window.card = card;
   }, { fx, withRegistry });
+  // registry loaded and rendered (one update of Home Assistant only)
   await page.waitForFunction(() => window.wsCalls.length >= 1, null, { timeout: 10000 });
-  // Home Assistant sends further updates: the towers of byd-battery-system
-  // exist only from the next frame on, the first update fills nothing
-  for (let i = 0; i < 2; i++) {
-    await page.waitForTimeout(600);
-    await page.evaluate(() => { window.card.hass = window.makeHass(window.states); });
-  }
-  await page.waitForTimeout(700);
-  page.errors = errors;
+  await page.waitForTimeout(1200);
   return page;
 }
 
@@ -189,5 +157,23 @@ test('card finds a renamed entity after fetching the registry again', async () =
     return card._discoverTowers()[0].soc;
   }, { fx });
   assert.equal(soc, 42);
+  await page.close();
+});
+
+test('card shows the data of the first update of Home Assistant', async () => {
+  // no registry call (as in the card preview): nothing renders again on its own
+  const fx = load('new_hvs_1x5_en');
+  const page = await browser.page();
+  await page.evaluate((fx) => {
+    const card = document.createElement('byd-battery-box-visualization');
+    card.setConfig(card.constructor.getStubConfig());
+    document.body.appendChild(card);
+    card.hass = { states: fx.states };
+    window.card = card;
+  }, fx);
+  await page.waitForTimeout(1500);
+  const s = await shown(page);
+  assert.deepEqual(s.towers, [{ ...expectedTower(fx, 1), product: '' }]);
+  assert.deepEqual(page.errors, []);
   await page.close();
 });

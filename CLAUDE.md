@@ -171,6 +171,10 @@ Bei manuellem Version-Bump diese Dateien aktualisieren:
 **Ursache**: adoptedStyleSheets Timing
 **Lösung**: `byd-css-ready` Event + Cleanup in disconnectedCallback
 
+### Problem: Erstes HA-Update ohne Daten
+**Ursache**: `setTowers(1)`/`setModules(2)` taten nichts (Default), Tower und Module entstanden erst im nächsten Frame neu – ohne Daten. Mehr Tower/Module bauten alles neu (Header-Werte weg).
+**Lösung**: Beim ersten Aufruf sofort rendern; `_render()` von System und Tower fügt nur hinzu/entfernt, bestehende Elemente behalten ihre Daten (`test/components.test.js`).
+
 ### Problem: Leere Charts beim initialen Laden (v0.0.7 behoben)
 **Ursache**: Race Condition - Daten kamen an bevor Module gerendert waren
 **Lösung**: `_hasRenderedOnce` Flag + sofortiger erster Render ohne Debounce
