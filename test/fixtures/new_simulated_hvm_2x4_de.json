@@ -1,0 +1,2965 @@
+{
+ "note": "New entry of 0.2.0/0.3.0 (simulated_hvm_2x4), language de",
+ "entities": [
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_1_letzte_1000_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_1000",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_update_log_history_1000"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_1_letzte_100_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_100",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_update_log_history_100"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_1_letzte_2000_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_2000",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_update_log_history_2000"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_1_letzte_500_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_500",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_update_log_history_500"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_1_zellspannungsverlauf_zurucksetzen",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "reset_history_cell_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_reset_history_cell_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_2_letzte_1000_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_1000",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_update_log_history_1000"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_2_letzte_100_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_100",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_update_log_history_100"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_2_letzte_2000_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_2000",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_update_log_history_2000"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_2_letzte_500_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_500",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_update_log_history_500"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_system_2_zellspannungsverlauf_zurucksetzen",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "reset_history_cell_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_reset_history_cell_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_unit_letzte_1000_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_1000",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_update_log_history_1000"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_unit_letzte_100_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_100",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_update_log_history_100"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_unit_letzte_2000_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_2000",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_update_log_history_2000"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_unit_letzte_500_logeintrage_laden",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "update_log_history_500",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_update_log_history_500"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "button.byd_battery_box_battery_management_unit_zellspannungsverlauf_zurucksetzen",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "reset_history_cell_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_reset_history_cell_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_aktualisiert",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "updated",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_updated"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_ausgangsspannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "output_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_output_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_balancing_total",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "b_total",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_b_total"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_batteriespannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bat_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_bat_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_durchschnittliche_zellspannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "avg_c_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_avg_c_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_durchschnittliche_zelltemperatur",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "avg_c_t",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_avg_c_t"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_entladene_energie_total",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "discharge_lfte",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_discharge_lfte"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_fehler",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "errors",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_errors"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_geladene_energie_total",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "charge_lfte",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_charge_lfte"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_gesundheitszustand",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "soh",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_soh"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_hochste_zellspannung_verlauf",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_history_cell_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_max_history_cell_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_ladezustand",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "soc",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_soc"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_letzter_logeintrag",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "last_log",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_last_log"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_strom",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "current",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_current"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_tiefste_zellspannung_verlauf",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_history_cell_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_min_history_cell_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_warnungen",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "warnings",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_warnings"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_wirkungsgrad",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "efficiency",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_efficiency"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zelle_mit_max_spannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_c_v_id",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_max_c_v_id"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zelle_mit_max_temperatur",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_c_t_id",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_max_c_t_id"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zelle_mit_min_spannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_c_v_id",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_min_c_v_id"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zelle_mit_min_temperatur",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_c_t_id",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_min_c_t_id"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zellen_im_balancing",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "balancing_qty",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_balancing_qty"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zellspannung_max",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_c_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_max_c_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zellspannung_min",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_c_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_min_c_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zellspannungsdifferenz",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "delta_c_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_delta_c_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zelltemperatur_max",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_c_t",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_max_c_t"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "a2afa6b1185475cc5b43093e450550ff",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_1_zelltemperatur_min",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_c_t",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms1_min_c_t"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_aktualisiert",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "updated",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_updated"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_ausgangsspannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "output_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_output_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_balancing_total",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "b_total",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_b_total"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_batteriespannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bat_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_bat_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_durchschnittliche_zellspannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "avg_c_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_avg_c_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_durchschnittliche_zelltemperatur",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "avg_c_t",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_avg_c_t"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_entladene_energie_total",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "discharge_lfte",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_discharge_lfte"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_fehler",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "errors",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_errors"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_geladene_energie_total",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "charge_lfte",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_charge_lfte"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_gesundheitszustand",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "soh",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_soh"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_hochste_zellspannung_verlauf",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_history_cell_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_max_history_cell_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_ladezustand",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "soc",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_soc"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_letzter_logeintrag",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "last_log",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_last_log"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_strom",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "current",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_current"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_tiefste_zellspannung_verlauf",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_history_cell_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_min_history_cell_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_warnungen",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "warnings",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_warnings"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_wirkungsgrad",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "efficiency",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_efficiency"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zelle_mit_max_spannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_c_v_id",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_max_c_v_id"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zelle_mit_max_temperatur",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_c_t_id",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_max_c_t_id"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zelle_mit_min_spannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_c_v_id",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_min_c_v_id"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zelle_mit_min_temperatur",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_c_t_id",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_min_c_t_id"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zellen_im_balancing",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "balancing_qty",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_balancing_qty"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zellspannung_max",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_c_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_max_c_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zellspannung_min",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_c_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_min_c_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zellspannungsdifferenz",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "delta_c_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_delta_c_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zelltemperatur_max",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_c_t",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_max_c_t"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "85e664501c7c070888027b2fca0309be",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_system_2_zelltemperatur_min",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_c_t",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms2_min_c_t"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_aktualisiert",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "updated",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_updated"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_anwendung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "application",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_application"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_aufeinanderfolgende_fehler",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "consecutive_failures",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_consecutive_failures"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_ausgangsspannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "output_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_output_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_batteriespannung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bat_voltage",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bat_voltage"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_bms_version",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bms_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bms_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_bmu_version",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bmu_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bmu_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": "integration",
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_bmu_version_a",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bmu_v_a",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bmu_v_A"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": "integration",
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_bmu_version_b",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bmu_v_b",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bmu_v_B"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_durchschnittliche_latenz",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "avg_latency",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_avg_latency"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_entladene_energie_total",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "discharge_lfte",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_discharge_lfte"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_fehler",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "errors",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_errors"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_geladene_energie_total",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "charge_lfte",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_charge_lfte"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_gesamtkapazitat",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "capacity",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_capacity"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_gesundheitszustand",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "soh",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_soh"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_ladezustand",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "soc",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_soc"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_leistung",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "power",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_power"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_letzte_latenz",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "last_latency",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_last_latency"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_letzter_logeintrag",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bmu_last_log",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bmu_last_log"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_logeintrage",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "log_entries",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_log_entries"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_module",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "modules",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_modules"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_parametertabellen_version",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "param_t_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_param_t_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_phase",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "phase",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_phase"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_strom",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "current",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_current"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_temperatur",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "bmu_temp",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_bmu_temp"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_temperatursensoren_pro_modul",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "sensors_t",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_sensors_t"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_turme",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "towers",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_towers"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_verbindungsqualitat",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "connection_quality",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_connection_quality"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_verbindungszustand",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "connection_health",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_connection_health"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_wechselrichter",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "inverter",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_inverter"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_wirkungsgrad",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "efficiency",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_efficiency"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_zellen_pro_modul",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "cells",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_cells"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_zellspannung_max",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_cell_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_max_cell_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_zellspannung_min",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_cell_v",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_min_cell_v"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_zelltemperatur_max",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "max_cell_temp",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_max_cell_temp"
+  },
+  {
+   "config_entry_id": "01MABZFBFAMKZW67442Y8Z828S",
+   "device_id": "040a6204613bdfdfbc219c8180624e3b",
+   "disabled_by": null,
+   "entity_id": "sensor.byd_battery_box_battery_management_unit_zelltemperatur_min",
+   "has_entity_name": true,
+   "platform": "byd_battery_box",
+   "translation_key": "min_cell_temp",
+   "unique_id": "bydb_P030XXXXXXXXXXXXXXX_min_cell_temp"
+  }
+ ],
+ "devices": [
+  {
+   "id": "040a6204613bdfdfbc219c8180624e3b",
+   "name": "BYD Battery Box Battery Management Unit",
+   "model": "HVM"
+  },
+  {
+   "id": "a2afa6b1185475cc5b43093e450550ff",
+   "name": "BYD Battery Box Battery Management System 1",
+   "model": "HVM"
+  },
+  {
+   "id": "85e664501c7c070888027b2fca0309be",
+   "name": "BYD Battery Box Battery Management System 2",
+   "model": "HVM"
+  }
+ ],
+ "states": {
+  "sensor.byd_battery_box_battery_management_system_1_aktualisiert": {
+   "state": "2026-12-21T09:38:41+00:00",
+   "attributes": {
+    "device_class": "timestamp",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Aktualisiert"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_ausgangsspannung": {
+   "state": "404.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Ausgangsspannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_balancing_total": {
+   "state": "0",
+   "attributes": {
+    "total_cells": null,
+    "friendly_name": "BYD Battery Box Battery Management System 1 Balancing total"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_batteriespannung": {
+   "state": "405.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Batteriespannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_durchschnittliche_zellspannung": {
+   "state": "3.3",
+   "attributes": {
+    "state_class": "measurement",
+    "cell_voltages": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "cell_voltages_max_history": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "cell_voltages_min_history": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Durchschnittliche Zellspannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_durchschnittliche_zelltemperatur": {
+   "state": "21.5",
+   "attributes": {
+    "state_class": "measurement",
+    "cell_temps": [
+     {
+      "m": 1,
+      "t": [
+       21,
+       22,
+       21,
+       22,
+       21,
+       22,
+       21,
+       22
+      ]
+     },
+     {
+      "m": 2,
+      "t": [
+       21,
+       22,
+       21,
+       22,
+       21,
+       22,
+       21,
+       22
+      ]
+     },
+     {
+      "m": 3,
+      "t": [
+       21,
+       22,
+       21,
+       22,
+       21,
+       22,
+       21,
+       22
+      ]
+     },
+     {
+      "m": 4,
+      "t": [
+       21,
+       22,
+       21,
+       22,
+       21,
+       22,
+       21,
+       22
+      ]
+     }
+    ],
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Durchschnittliche Zelltemperatur"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_entladene_energie_total": {
+   "state": "5400.0",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Entladene Energie total"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_fehler": {
+   "state": "Normal",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 1 Fehler"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_geladene_energie_total": {
+   "state": "6000.001",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Geladene Energie total"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_gesundheitszustand": {
+   "state": "99",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Gesundheitszustand"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_hochste_zellspannung_verlauf": {
+   "state": "3.303",
+   "attributes": {
+    "state_class": "measurement",
+    "cell_voltages": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 1 H\u00f6chste Zellspannung (Verlauf)"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_ladezustand": {
+   "state": "87.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "battery",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Ladezustand"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_letzter_logeintrag": {
+   "state": "05/10/2024, 12:30:15 0 Powered ON",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 1 Letzter Logeintrag"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_strom": {
+   "state": "-2.6",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "A",
+    "device_class": "current",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Strom"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_tiefste_zellspannung_verlauf": {
+   "state": "3.297",
+   "attributes": {
+    "state_class": "measurement",
+    "cell_voltages": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Tiefste Zellspannung (Verlauf)"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_warnungen": {
+   "state": "Normal",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 1 Warnungen"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_wirkungsgrad": {
+   "state": "90.0",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Wirkungsgrad"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zelle_mit_max_spannung": {
+   "state": "5",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zelle mit max. Spannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zelle_mit_max_temperatur": {
+   "state": "3",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zelle mit max. Temperatur"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zelle_mit_min_spannung": {
+   "state": "17",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zelle mit min. Spannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zelle_mit_min_temperatur": {
+   "state": "9",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zelle mit min. Temperatur"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zellen_im_balancing": {
+   "state": "2",
+   "attributes": {
+    "cell_balancing": [
+     {
+      "m": 1,
+      "b": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "m": 2,
+      "b": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "m": 3,
+      "b": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "m": 4,
+      "b": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zellen im Balancing"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zellspannung_max": {
+   "state": "3.303",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zellspannung max"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zellspannung_min": {
+   "state": "3.297",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zellspannung min"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zellspannungsdifferenz": {
+   "state": "6",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "mV",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zellspannungsdifferenz"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zelltemperatur_max": {
+   "state": "25",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zelltemperatur max"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_1_zelltemperatur_min": {
+   "state": "20",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management System 1 Zelltemperatur min"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_aktualisiert": {
+   "state": "2026-12-21T09:38:41+00:00",
+   "attributes": {
+    "device_class": "timestamp",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Aktualisiert"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_ausgangsspannung": {
+   "state": "404.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Ausgangsspannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_balancing_total": {
+   "state": "0",
+   "attributes": {
+    "total_cells": null,
+    "friendly_name": "BYD Battery Box Battery Management System 2 Balancing total"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_batteriespannung": {
+   "state": "405.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Batteriespannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_durchschnittliche_zellspannung": {
+   "state": "3.3",
+   "attributes": {
+    "state_class": "measurement",
+    "cell_voltages": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "cell_voltages_max_history": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "cell_voltages_min_history": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Durchschnittliche Zellspannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_durchschnittliche_zelltemperatur": {
+   "state": "21.5",
+   "attributes": {
+    "state_class": "measurement",
+    "cell_temps": [
+     {
+      "m": 1,
+      "t": [
+       21,
+       22,
+       21,
+       22,
+       21,
+       22,
+       21,
+       22
+      ]
+     },
+     {
+      "m": 2,
+      "t": [
+       21,
+       22,
+       21,
+       22,
+       21,
+       22,
+       21,
+       22
+      ]
+     },
+     {
+      "m": 3,
+      "t": [
+       21,
+       22,
+       21,
+       22,
+       21,
+       22,
+       21,
+       22
+      ]
+     },
+     {
+      "m": 4,
+      "t": [
+       21,
+       22,
+       21,
+       22,
+       21,
+       22,
+       21,
+       22
+      ]
+     }
+    ],
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Durchschnittliche Zelltemperatur"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_entladene_energie_total": {
+   "state": "5400.0",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Entladene Energie total"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_fehler": {
+   "state": "Normal",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 2 Fehler"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_geladene_energie_total": {
+   "state": "6000.002",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Geladene Energie total"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_gesundheitszustand": {
+   "state": "99",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Gesundheitszustand"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_hochste_zellspannung_verlauf": {
+   "state": "3.303",
+   "attributes": {
+    "state_class": "measurement",
+    "cell_voltages": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 2 H\u00f6chste Zellspannung (Verlauf)"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_ladezustand": {
+   "state": "87.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "battery",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Ladezustand"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_letzter_logeintrag": {
+   "state": "05/10/2024, 12:30:15 0 Powered ON",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 2 Letzter Logeintrag"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_strom": {
+   "state": "-2.6",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "A",
+    "device_class": "current",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Strom"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_tiefste_zellspannung_verlauf": {
+   "state": "3.297",
+   "attributes": {
+    "state_class": "measurement",
+    "cell_voltages": [
+     {
+      "m": 1,
+      "v": [
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298
+      ]
+     },
+     {
+      "m": 2,
+      "v": [
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300
+      ]
+     },
+     {
+      "m": 3,
+      "v": [
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302
+      ]
+     },
+     {
+      "m": 4,
+      "v": [
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297,
+       3298,
+       3299,
+       3300,
+       3301,
+       3302,
+       3303,
+       3297
+      ]
+     }
+    ],
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Tiefste Zellspannung (Verlauf)"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_warnungen": {
+   "state": "Normal",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 2 Warnungen"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_wirkungsgrad": {
+   "state": "90.0",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Wirkungsgrad"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zelle_mit_max_spannung": {
+   "state": "5",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zelle mit max. Spannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zelle_mit_max_temperatur": {
+   "state": "3",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zelle mit max. Temperatur"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zelle_mit_min_spannung": {
+   "state": "17",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zelle mit min. Spannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zelle_mit_min_temperatur": {
+   "state": "9",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zelle mit min. Temperatur"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zellen_im_balancing": {
+   "state": "2",
+   "attributes": {
+    "cell_balancing": [
+     {
+      "m": 1,
+      "b": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "m": 2,
+      "b": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "m": 3,
+      "b": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "m": 4,
+      "b": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zellen im Balancing"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zellspannung_max": {
+   "state": "3.303",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zellspannung max"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zellspannung_min": {
+   "state": "3.297",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zellspannung min"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zellspannungsdifferenz": {
+   "state": "6",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "mV",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zellspannungsdifferenz"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zelltemperatur_max": {
+   "state": "25",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zelltemperatur max"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_system_2_zelltemperatur_min": {
+   "state": "20",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management System 2 Zelltemperatur min"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_aktualisiert": {
+   "state": "2026-12-21T09:38:41+00:00",
+   "attributes": {
+    "device_class": "timestamp",
+    "friendly_name": "BYD Battery Box Battery Management Unit Aktualisiert"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_anwendung": {
+   "state": "Off Grid",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Anwendung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_aufeinanderfolgende_fehler": {
+   "state": "0",
+   "attributes": {
+    "state_class": "measurement",
+    "friendly_name": "BYD Battery Box Battery Management Unit Aufeinanderfolgende Fehler"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_ausgangsspannung": {
+   "state": "404.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management Unit Ausgangsspannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_batteriespannung": {
+   "state": "405.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management Unit Batteriespannung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_bms_version": {
+   "state": "3.22",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit BMS-Version"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_bmu_version": {
+   "state": "3.28",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit BMU-Version"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_durchschnittliche_latenz": {
+   "state": "unknown",
+   "attributes": {
+    "unit_of_measurement": "ms",
+    "friendly_name": "BYD Battery Box Battery Management Unit Durchschnittliche Latenz"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_entladene_energie_total": {
+   "state": "11000.0",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "BYD Battery Box Battery Management Unit Entladene Energie total"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_fehler": {
+   "state": "Normal",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Fehler"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_geladene_energie_total": {
+   "state": "12345.6",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "BYD Battery Box Battery Management Unit Geladene Energie total"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_gesamtkapazitat": {
+   "state": "22.08",
+   "attributes": {
+    "unit_of_measurement": "kWh",
+    "device_class": "energy_storage",
+    "friendly_name": "BYD Battery Box Battery Management Unit Gesamtkapazit\u00e4t"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_gesundheitszustand": {
+   "state": "99",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "friendly_name": "BYD Battery Box Battery Management Unit Gesundheitszustand"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_ladezustand": {
+   "state": "87",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "battery",
+    "friendly_name": "BYD Battery Box Battery Management Unit Ladezustand"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_leistung": {
+   "state": "-2100.8",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "BYD Battery Box Battery Management Unit Leistung"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_letzte_latenz": {
+   "state": "unknown",
+   "attributes": {
+    "unit_of_measurement": "ms",
+    "friendly_name": "BYD Battery Box Battery Management Unit Letzte Latenz"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_letzter_logeintrag": {
+   "state": "05/10/2024, 12:30:15 1 Powered OFF",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Letzter Logeintrag"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_logeintrage": {
+   "state": "6",
+   "attributes": {
+    "log": [
+     {
+      "ts": "2024-05-11 12:30:15",
+      "u": "BMU",
+      "c": 1,
+      "d": "Powered OFF",
+      "data": {
+       "switchoff": "0"
+      },
+      "detail": "Powered off by 0.",
+      "hexdata": "0000000000000000000000000000000000000000000000"
+     },
+     {
+      "ts": "2024-05-11 12:30:15",
+      "u": "BMS 2",
+      "c": 0,
+      "d": "Powered ON",
+      "data": {
+       "bootl": 0,
+       "exec": "A",
+       "firmware_v": "0.0"
+      },
+      "detail": "Bootloader: 0. Executing: A. Firmware: 0.0.",
+      "hexdata": "0000000000000000000000000000000000000000000000"
+     },
+     {
+      "ts": "2024-05-11 12:30:15",
+      "u": "BMS 1",
+      "c": 0,
+      "d": "Powered ON",
+      "data": {
+       "bootl": 0,
+       "exec": "A",
+       "firmware_v": "0.0"
+      },
+      "detail": "Bootloader: 0. Executing: A. Firmware: 0.0.",
+      "hexdata": "0000000000000000000000000000000000000000000000"
+     },
+     {
+      "ts": "2024-05-10 12:30:15",
+      "u": "BMU",
+      "c": 1,
+      "d": "Powered OFF",
+      "data": {
+       "switchoff": "0"
+      },
+      "detail": "Powered off by 0.",
+      "hexdata": "0000000000000000000000000000000000000000000000"
+     },
+     {
+      "ts": "2024-05-10 12:30:15",
+      "u": "BMS 2",
+      "c": 0,
+      "d": "Powered ON",
+      "data": {
+       "bootl": 0,
+       "exec": "A",
+       "firmware_v": "0.0"
+      },
+      "detail": "Bootloader: 0. Executing: A. Firmware: 0.0.",
+      "hexdata": "0000000000000000000000000000000000000000000000"
+     },
+     {
+      "ts": "2024-05-10 12:30:15",
+      "u": "BMS 1",
+      "c": 0,
+      "d": "Powered ON",
+      "data": {
+       "bootl": 0,
+       "exec": "A",
+       "firmware_v": "0.0"
+      },
+      "detail": "Bootloader: 0. Executing: A. Firmware: 0.0.",
+      "hexdata": "0000000000000000000000000000000000000000000000"
+     }
+    ],
+    "friendly_name": "BYD Battery Box Battery Management Unit Logeintr\u00e4ge"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_module": {
+   "state": "4",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Module"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_parametertabellen_version": {
+   "state": "3.7",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Parametertabellen-Version"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_phase": {
+   "state": "Single",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Phase"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_strom": {
+   "state": "-5.2",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "A",
+    "device_class": "current",
+    "friendly_name": "BYD Battery Box Battery Management Unit Strom"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_temperatur": {
+   "state": "27",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management Unit Temperatur"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_temperatursensoren_pro_modul": {
+   "state": "8",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Temperatursensoren pro Modul"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_turme": {
+   "state": "2",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit T\u00fcrme"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_verbindungsqualitat": {
+   "state": "100.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "friendly_name": "BYD Battery Box Battery Management Unit Verbindungsqualit\u00e4t"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_verbindungszustand": {
+   "state": "unhealthy",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Verbindungszustand"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_wechselrichter": {
+   "state": "Fronius HV",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Wechselrichter"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_wirkungsgrad": {
+   "state": "89.1",
+   "attributes": {
+    "unit_of_measurement": "%",
+    "friendly_name": "BYD Battery Box Battery Management Unit Wirkungsgrad"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_zellen_pro_modul": {
+   "state": "16",
+   "attributes": {
+    "friendly_name": "BYD Battery Box Battery Management Unit Zellen pro Modul"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_zellspannung_max": {
+   "state": "3.31",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management Unit Zellspannung max"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_zellspannung_min": {
+   "state": "3.29",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "V",
+    "device_class": "voltage",
+    "friendly_name": "BYD Battery Box Battery Management Unit Zellspannung min"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_zelltemperatur_max": {
+   "state": "24",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management Unit Zelltemperatur max"
+   }
+  },
+  "sensor.byd_battery_box_battery_management_unit_zelltemperatur_min": {
+   "state": "19",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "\u00b0C",
+    "device_class": "temperature",
+    "friendly_name": "BYD Battery Box Battery Management Unit Zelltemperatur min"
+   }
+  }
+ }
+}

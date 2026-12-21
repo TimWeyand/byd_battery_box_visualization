@@ -34,6 +34,27 @@ jobs:
             fi
           fi
 
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install deps
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm i; fi
+      - name: Build bundle
+        run: npm run build
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Run tests
+        run: npm test
+
   # ─── Integration Metadata Checks (blocking) ───────────────────
 
   hacs-validation:
@@ -50,7 +71,7 @@ jobs:
 
   release:
     name: Version Bump & Release
-    needs: [build, hacs-validation]
+    needs: [build, test, hacs-validation]
     # Only run on push to main, never on PRs
     # Skip if this commit was already a version bump (recursion guard)
     if: >-
