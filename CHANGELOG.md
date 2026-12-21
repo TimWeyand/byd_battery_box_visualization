@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+- **Fix**: Entities of the integration are found on new installations of byd_battery_box 0.2.0 and 0.3.0 (entity IDs like `sensor.byd_battery_box_battery_management_system_1_cells_average_voltage`, also in other languages) and after renaming entities: the card looks them up by their unique ID in the entity registry. Installations of 0.1.x keep working unchanged.
+- **Fix**: The first update of Home Assistant shows its data: towers and modules are created right away (also for one tower or two modules) and kept when their number grows, instead of being built again a frame later without data. Changing the number of modules keeps the header (SoC, view, unit) and the data.
+- **Performance**: A module writes only the cell styles that changed. Before, every render reset and animated all bars of the module (transition off, previous value, next frame new value), also when only the temperatures changed; the bars jumped back and animated again. Load test (2 towers × 5 modules × 32 cells, all cells changing twice a second): style and layout time −24 %.
+- **Performance**: Product names come from the devices the frontend has loaded already (`hass.devices`, `hass.entities`); the device registry is fetched only where they are missing.
+- **Performance**: The header writes only values that changed and renders only when its information changed; capacity, ETA and product name no longer replace their text on every update, and the width of the header is read only when the capacity changed. The card reads the BMU sensors once per render.
+- **Fix**: The demo data (card preview, no entities found) are made once instead of on every update, so the preview no longer flickers.
+- **Build**: The version is kept only in `package.json`; the build sets it for the UI version and the CSS URL.
+- **Tests**: Automated tests of the entity discovery and the card (`npm test`), run in CI.
+
 ## 0.0.6 — Performance, CI/CD & Memory Management
 - **Performance**: Major performance improvements for dashboards with many battery modules (8+)
   - Debounced rendering: Max 2 updates/second instead of immediate render on every data change

@@ -37,6 +37,8 @@ Use the Lovelace UI to add the card `custom:byd-battery-box-visualization`. A bu
 
 Notes:
 - The card auto-discovers entities from the `byd_battery_box` integration. There is 1 BMU and up to 3 BMS (towers).
+  - Entities are found by their unique ID in the entity registry, so the card works with all releases of the integration (0.1.x, 0.2.0, 0.3.0), whatever language their entity IDs were created in (e.g. `sensor.bms_1_cells_average_voltage` or `sensor.byd_battery_box_battery_management_system_1_cells_average_voltage`), and with renamed entities.
+  - Without access to the registry, the English entity IDs are used. With several boxes, the first one is shown. Without any entities of the integration, the card shows demo data.
 - Each tower renders a header (SOC bar with charge/discharge animation), modules (2–10) and a stand.
 - Header shows per‑tower capacity (from sensor.total_capacity divided by number of towers) and, when not idle, an ETA to full/empty using a 5‑minute moving average of BMU power.
 - Voltage view: per-cell bars showing current (green), optional dark gray caps to indicate chart range beyond each cell's historic min/max (disable via show_gray_caps). Balancing cells turn blue.
@@ -44,6 +46,16 @@ Notes:
 - Hover or click on any bar to show its value as a tooltip.
 - All custom elements are updated incrementally without full DOM re-creation to minimize flicker.
 - All custom components are fully responsive and can be tested without Home Assistant (see below).
+
+## Tests
+```bash
+npm run build
+npm install --no-save playwright && npx playwright install chromium
+npm test
+```
+- `test/entity-resolver.test.js`: entity discovery (`ha/entity-resolver.js`) with the registries and states of real installations.
+- `test/card.test.js`: the bundled card in Chromium with the same data.
+- `test/fixtures/*.json`: entity registry, device registry and states as created by the integration (see `test/fixtures/README.md`).
 
 ## Test page / Development
 Open `test/index.html` in a browser to see the standalone demo filled with mock data (no Home Assistant required).

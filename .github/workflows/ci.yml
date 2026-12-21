@@ -34,6 +34,27 @@ jobs:
             fi
           fi
 
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install deps
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm i; fi
+      - name: Build bundle
+        run: npm run build
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Run tests
+        run: npm test
+
   # ─── Integration Metadata Checks (blocking) ───────────────────
 
   hacs-validation:
@@ -50,7 +71,7 @@ jobs:
 
   release:
     name: Version Bump & Release
-    needs: [build, hacs-validation]
+    needs: [build, test, hacs-validation]
     # Only run on push to main, never on PRs
     # Skip if this commit was already a version bump (recursion guard)
     if: >-
@@ -170,21 +191,7 @@ jobs:
           pkg.version = NEW;
           fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
 
-          // 2. Update ha/byd-battery-box-visualization.js (UI_VERSION)
-          let haFile = fs.readFileSync('ha/byd-battery-box-visualization.js', 'utf8');
-          haFile = haFile.replace(
-            \"const UI_VERSION = '\" + CURRENT + \"'\",
-            \"const UI_VERSION = '\" + NEW + \"'\"
-          );
-          fs.writeFileSync('ha/byd-battery-box-visualization.js', haFile);
-
-          // 3. Update battery-system.js CSS URL version parameter
-          let sysFile = fs.readFileSync('components/battery-system.js', 'utf8');
-          sysFile = sysFile.replace(
-            'battery.css?v=' + CURRENT,
-            'battery.css?v=' + NEW
-          );
-          fs.writeFileSync('components/battery-system.js', sysFile);
+          // UI version and CSS URL are set from package.json by the build
 
           console.log('Updated versions: ' + CURRENT + ' -> ' + NEW);
           "
@@ -200,7 +207,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add package.json ha/byd-battery-box-visualization.js components/battery-system.js byd-battery-box-visualization.js
+          git add package.json byd-battery-box-visualization.js
           git diff --staged --quiet && { echo "No changes to commit"; exit 0; }
 
           git commit -m "chore: bump version to $NEW_VERSION [skip-version]"

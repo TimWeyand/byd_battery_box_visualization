@@ -5,8 +5,15 @@ import '../components/battery-tower.js';
 import '../components/battery-header.js';
 import '../components/battery-module.js';
 import '../components/battery-stand.js';
+import { resolveEntities, towerIds as resolvedTowerIds, entityIds } from './entity-resolver.js';
 
-const UI_VERSION = '0.0.7';
+// Set from package.json by the build (scripts/build.js); 'dev' for the sources
+const UI_VERSION = typeof __BYD_VERSION__ !== 'undefined' ? __BYD_VERSION__ : 'dev';
+
+// Entities that may belong to the integration, watched while no box is found
+const RELEVANT_WITHOUT_BOX = /^sensor\.(bmu_|bms_|total_capacity|.*battery_management_(unit|system)_)/;
+// Fetch the entity registry again at most this often when an entity is missing
+const REGISTRY_RETRY_MS = 60000;
 
 class BYDBatteryBoxVisualization extends HTMLElement {
   static getConfigElement(){ return document.createElement('byd-battery-box-visualization-editor'); }
@@ -27,19 +34,19 @@ class BYDBatteryBoxVisualization extends HTMLElement {
     }
 
     // After initial renders, only re-render if BYD sensors changed
-    const relevant = /^sensor\.(bmu_|bms_|total_capacity)/;
     const prevStates = prevHass?.states || {};
     const newStates = hass.states || {};
+    const box = this._resolveBox();
+    // Without a box (yet), watch every entity that may belong to one
+    const keys = box ? entityIds(box) : Object.keys(newStates).filter((k) => RELEVANT_WITHOUT_BOX.test(k));
 
     let changed = false;
-    for (const key of Object.keys(newStates)) {
-      if (relevant.test(key)) {
-        const prev = prevStates[key];
-        const curr = newStates[key];
-        if (!prev || prev.state !== curr.state || prev.last_updated !== curr.last_updated) {
-          changed = true;
-          break;
-        }
+    for (const key of keys) {
+      const prev = prevStates[key];
+      const curr = newStates[key];
+      if (prev !== curr && (!prev || !curr || prev.state !== curr.state || prev.last_updated !== curr.last_updated)) {
+        changed = true;
+        break;
       }
     }
 
@@ -67,7 +74,27 @@ class BYDBatteryBoxVisualization extends HTMLElement {
     this._powerSamples = null;
     this._entities = null;
     this._devices = null;
+    this._boxCache = null;
   }
+
+  // The entities of the integration (see entity-resolver.js). Cached: found
+  // in the registry, until the registry is fetched again; otherwise until
+  // the number of entities changes (at startup they arrive in batches).
+  _resolveBox(){
+    const states = this._hass?.states || {};
+    const c = this._boxCache;
+    const count = c?.box?.source === 'registry' ? -1 : Object.keys(states).length;
+    if (c && c.entities === this._entities && c.count === count) {
+      // an entity of the registry was renamed or removed: fetch it again
+      if (c.present.some((id) => !(id in states))) this._refreshRegistries();
+      return c.box;
+    }
+    const box = resolveEntities(this._entities, states);
+    const present = box?.source === 'registry' ? entityIds(box).filter((id) => id in states) : [];
+    this._boxCache = { entities: this._entities, count: box?.source === 'registry' ? -1 : count, box, present };
+    return box;
+  }
+  _entity(id){ return id ? this._hass?.states?.[id] : undefined; }
 
   _pushPowerSample(p){
     const now = Date.now();
@@ -154,7 +181,7 @@ class BYDBatteryBoxVisualization extends HTMLElement {
     let vMax = cfgVMax !== undefined ? cfgVMax : histVMax;
     if (cfgVMax === undefined){
       // Cap to 3500 mV, or to BMU cell voltage max (if >3.5V)
-      const bmuCapV = Number(this._discoverBMU().cellMaxV || 0);
+      const bmuCapV = Number(bmu.cellMaxV || 0);
       const capMV = Math.max(3500, (bmuCapV > 3.5 ? Math.round(bmuCapV*1000) : 0));
       if (capMV > 0) vMax = Math.min(vMax, capMV);
     }
@@ -252,10 +279,9 @@ class BYDBatteryBoxVisualization extends HTMLElement {
       towerEl.setStateOfHealth(t.soh ?? 0);
 
       // Header information options/payload
-      const st = this._hass.states || {};
-      const cEnt = st[`sensor.bms_${t.id}_charge_total_energy`];
-      const dEnt = st[`sensor.bms_${t.id}_discharge_total_energy`];
-      const effEnt = st[`sensor.bms_${t.id}_efficiency`];
+      const cEnt = this._entity(t.entities?.charge);
+      const dEnt = this._entity(t.entities?.discharge);
+      const effEnt = this._entity(t.entities?.efficiency);
       const fmtEnergyInt = (ent)=>{
         if (!ent) return {txt:'--', unit:''};
         const val = Number(ent.state);
@@ -331,12 +357,12 @@ class BYDBatteryBoxVisualization extends HTMLElement {
   }
 
   _discoverBMU(){
-    const s = this._hass.states, keys = Object.keys(s);
-    const find = (re)=>{ const id = keys.find(k=>re.test(k)); return id ? s[id] : undefined; };
-    const power = Number(find(/^sensor\.bmu_power/ )?.state) || 0;
-    const version = find(/^sensor\.bmu_version$/)?.state || find(/^sensor\.bmu_version_a$/)?.state || '';
-    // total capacity may be exposed as sensor.total_capacity; unit can be Wh or kWh
-    const capEnt = find(/^sensor\.total_capacity$/);
+    const ids = this._resolveBox()?.bmu || {};
+    const find = (field)=> this._entity(ids[field]);
+    const power = Number(find('power')?.state) || 0;
+    const version = find('version')?.state || find('versionA')?.state || '';
+    // total capacity; unit can be Wh or kWh
+    const capEnt = find('capacity');
     let totalCapacityWh = undefined;
     if (capEnt){
       const val = Number(capEnt.state);
@@ -346,7 +372,7 @@ class BYDBatteryBoxVisualization extends HTMLElement {
       }
     }
     // BMU cell voltage max (in V)
-    const cellMaxEnt = find(/^sensor\.bmu_cell_voltage_max/);
+    const cellMaxEnt = find('cellMaxV');
     let cellMaxV = undefined;
     if (cellMaxEnt){
       const val = Number(cellMaxEnt.state);
@@ -360,8 +386,8 @@ class BYDBatteryBoxVisualization extends HTMLElement {
 
   _discoverTowers(){
     const result = [];
-    const s = this._hass.states; const keys = Object.keys(s);
-    const towerIds = [...new Set(keys.map(k=>{ const m=/^sensor\.bms_(\d+)_cells_average_voltage$/.exec(k); return m?Number(m[1]):null; }).filter(Boolean))].sort((a,b)=>a-b).slice(0,3);
+    const box = this._resolveBox();
+    const towerIds = resolvedTowerIds(box);
 
     const highestModuleIndex = (arr)=>{
       if (!Array.isArray(arr) || arr.length === 0) return 0;
@@ -396,14 +422,15 @@ class BYDBatteryBoxVisualization extends HTMLElement {
     };
 
     for (const tid of towerIds){
-      const volEnt = s[`sensor.bms_${tid}_cells_average_voltage`];
-      const maxEnt = s[`sensor.bms_${tid}_max_history_cell_voltage`];
-      const minEnt = s[`sensor.bms_${tid}_min_history_cell_voltage`];
-      const balEnt = s[`sensor.bms_${tid}_cells_balancing`];
-      const tmpEnt = s[`sensor.bms_${tid}_cells_average_temperature`];
-      const socEnt = s[`sensor.bms_${tid}_state_of_charge`];
-      const sohEnt = s[`sensor.bms_${tid}_state_of_health`];
-      const verEnt = s[`sensor.bms_version`];
+      const ids = box.towers.get(tid);
+      const volEnt = this._entity(ids.voltage);
+      const maxEnt = this._entity(ids.histMax);
+      const minEnt = this._entity(ids.histMin);
+      const balEnt = this._entity(ids.balancing);
+      const tmpEnt = this._entity(ids.temps);
+      const socEnt = this._entity(ids.soc);
+      const sohEnt = this._entity(ids.soh);
+      const verEnt = this._entity(box.bmu.bmsVersion);
 
       const cellVolts = volEnt?.attributes?.cell_voltages || [];
       const maxCellVolts = maxEnt?.attributes?.cell_voltages || [];
@@ -436,7 +463,7 @@ class BYDBatteryBoxVisualization extends HTMLElement {
         vMax: flatMax.length ? Math.max(...flatMax) : 3700,
       };
 
-      result.push({ id: tid, modules, voltage, histMax, histMin, balancing, temps, chart, soc: Number(socEnt?.state), soh: Number(sohEnt?.state), bmsVersion: verEnt?.state || '' });
+      result.push({ id: tid, entities: ids, modules, voltage, histMax, histMin, balancing, temps, chart, soc: Number(socEnt?.state), soh: Number(sohEnt?.state), bmsVersion: verEnt?.state || '' });
     }
 
     // If no towers discovered, create a placeholder with demo data
@@ -449,7 +476,13 @@ class BYDBatteryBoxVisualization extends HTMLElement {
   }
 
   _demoTower(id){
-    // simple fake data for test usage in HA preview
+    // simple fake data for test usage in HA preview; made once, so the
+    // preview does not change on every update of Home Assistant
+    this._demo = this._demo || {};
+    return this._demo[id] || (this._demo[id] = this._makeDemoTower(id));
+  }
+
+  _makeDemoTower(id){
     const modules = 3;
     const cellsPerModule = 32;
     const voltage = Array.from({length:modules}, ()=> Array.from({length:cellsPerModule}, ()=> 3300 + Math.round(Math.random()*80)) );
@@ -463,7 +496,7 @@ class BYDBatteryBoxVisualization extends HTMLElement {
 
 // Registry helpers for reading device model (to show product name)
 BYDBatteryBoxVisualization.prototype._ensureRegistries = async function(){
-  if (this._entities && this._devices) return;
+  if (this._entities && (this._devices || this._hass?.devices)) return;
 
   // Validate hass and callWS availability
   if (!this._hass) {
@@ -475,9 +508,25 @@ BYDBatteryBoxVisualization.prototype._ensureRegistries = async function(){
     return;
   }
 
+  if (this._registryLoading) return this._registryLoading;
+  this._registryLoading = this._loadRegistries();
+  try { await this._registryLoading; } finally { this._registryLoading = null; }
+  // Entities are found by their unique ID once the registry is there
+  if (this._el) this._render();
+};
+// Fetch the registry again (an entity was renamed or removed), throttled
+BYDBatteryBoxVisualization.prototype._refreshRegistries = function(){
+  if (this._registryLoading || Date.now() - (this._registryFetched || 0) < REGISTRY_RETRY_MS) return;
+  this._registryLoading = this._loadRegistries()
+    .finally(() => { this._registryLoading = null; })
+    .then(() => { if (this._el) this._render(); });
+};
+BYDBatteryBoxVisualization.prototype._loadRegistries = async function(){
+  this._registryFetched = Date.now();
   try {
     const entitiesResponse = await this._hass.callWS({type:'config/entity_registry/list'});
-    const devicesResponse = await this._hass.callWS({type:'config/device_registry/list'});
+    // The frontend has the devices already (hass.devices); fetch them only without
+    const devicesResponse = this._hass.devices ? undefined : await this._hass.callWS({type:'config/device_registry/list'});
 
     // Validate responses are arrays before assigning
     if (Array.isArray(entitiesResponse)) {
@@ -489,6 +538,8 @@ BYDBatteryBoxVisualization.prototype._ensureRegistries = async function(){
 
     if (Array.isArray(devicesResponse)) {
       this._devices = devicesResponse;
+    } else if (devicesResponse === undefined) {
+      this._devices = null;
     } else {
       console.warn('[BYD] _ensureRegistries: devices response is not an array', typeof devicesResponse);
       this._devices = [];
@@ -501,24 +552,25 @@ BYDBatteryBoxVisualization.prototype._ensureRegistries = async function(){
   }
 };
 BYDBatteryBoxVisualization.prototype._getModelForEntityId = function(entityId){
-  if (!entityId || !Array.isArray(this._entities) || !Array.isArray(this._devices)) return '';
-  const ent = this._entities.find(e=> e?.entity_id === entityId);
-  if (!ent) return '';
-  const dev = this._devices.find(d=> d?.id === ent.device_id);
-  const model = dev?.model || dev?.model_id || '';
-  return model || '';
+  if (!entityId) return '';
+  // hass.entities and hass.devices of the frontend first, then the registry lists
+  const deviceId = this._hass?.entities?.[entityId]?.device_id
+    ?? (Array.isArray(this._entities) ? this._entities.find(e=> e?.entity_id === entityId)?.device_id : undefined);
+  if (!deviceId) return '';
+  const dev = this._hass?.devices?.[deviceId]
+    ?? (Array.isArray(this._devices) ? this._devices.find(d=> d?.id === deviceId) : undefined);
+  return dev?.model || dev?.model_id || '';
 };
 BYDBatteryBoxVisualization.prototype._applyProductNames = async function(towers, count){
   try{
     await this._ensureRegistries();
-    const keys = Object.keys(this._hass.states || {});
-    const bmuPowerId = keys.find(k=> /^sensor\.bmu_power/.test(k));
+    const bmuPowerId = this._resolveBox()?.bmu.power;
     const bmuModel = this._getModelForEntityId(bmuPowerId);
     for (let i=0;i<count;i++){
       const t = towers[i]; if (!t) continue;
       const towerEl = this._el?.system?.getTower(i+1);
       if (!towerEl) continue;
-      const bmsEntityId = `sensor.bms_${t.id}_cells_average_voltage`;
+      const bmsEntityId = t.entities?.voltage;
       const model = this._getModelForEntityId(bmsEntityId) || bmuModel || '';
       if (typeof towerEl.setProductName === 'function') towerEl.setProductName(model);
     }

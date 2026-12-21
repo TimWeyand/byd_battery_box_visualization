@@ -1,7 +1,9 @@
 // BYD Battery Box Visualization - BatterySystem (BMU level) container
 // Performance optimized: debounced rendering
 import './battery-tower.js';
-const cssUrl = new URL('../styles/battery.css?v=0.0.7', import.meta.url);
+// Version from package.json, set by the build (scripts/build.js)
+const cssVersion = typeof __BYD_VERSION__ !== 'undefined' ? __BYD_VERSION__ : 'dev';
+const cssUrl = new URL(`../styles/battery.css?v=${cssVersion}`, import.meta.url);
 
 const RENDER_DEBOUNCE_MS = 500; // 2 updates per second
 
@@ -104,20 +106,14 @@ export class BatterySystem extends HTMLElement {
   // API
   setTowers(n){
     const v = Math.max(1, Math.min(3, Number(n)||1));
-    if (this._towers !== v) {
-      this._towers = v;
-      // First tower change: render immediately (synchronously) so towers are ready for data
-      if (!this._initialTowersSet) {
-        this._initialTowersSet = true;
-        this._dirty = true;
-        this._renderScheduled = true; // Prevent parallel render cycles
-        this._render();
-        this._renderScheduled = false;
-        this._lastRenderTime = performance.now();
-      } else {
-        this._markDirty();
-      }
-    }
+    // Also on the first call with the default of one tower: the towers must
+    // exist right away, the caller sets their data next
+    if (this._towers === v && this._initialTowersSet) return;
+    this._towers = v;
+    this._initialTowersSet = true;
+    // Synchronous and cheap: existing towers are kept with their data
+    this._render();
+    this._dirty = false;
   }
   getTower(i){ return this._towerEls[i-1]; }
 
@@ -127,21 +123,24 @@ export class BatterySystem extends HTMLElement {
   setBMUPower(v){ this._towerEls.forEach(t=>t?.setBMUPower(v)); }
   setBMUVersion(v){ this._towerEls.forEach(t=>t?.setBMUVersion(v)); }
 
+  // Adds or removes towers; existing towers stay with their data
   _render(){
     const r = this.shadowRoot; if (!r) return;
-    const wrap = document.createElement('div');
-    wrap.style.display = 'grid';
-    wrap.style.gridTemplateColumns = '1fr';
-    wrap.style.gap = '14px';
-    wrap.style.width = '100%';
-    r.innerHTML = '';
-    r.appendChild(wrap);
-
-    this._towerEls = [];
-    for (let i=0;i<this._towers;i++){
+    if (!this._wrap){
+      const wrap = document.createElement('div');
+      wrap.style.display = 'grid';
+      wrap.style.gridTemplateColumns = '1fr';
+      wrap.style.gap = '14px';
+      wrap.style.width = '100%';
+      r.innerHTML = '';
+      r.appendChild(wrap);
+      this._wrap = wrap;
+    }
+    while (this._towerEls.length > this._towers) this._towerEls.pop().remove();
+    while (this._towerEls.length < this._towers){
       const tower = document.createElement('byd-battery-tower');
-      tower.setAttribute('index', String(i+1));
-      wrap.appendChild(tower);
+      tower.setAttribute('index', String(this._towerEls.length+1));
+      this._wrap.appendChild(tower);
       this._towerEls.push(tower);
     }
   }
