@@ -38,6 +38,8 @@ async function run(){
       sourcemap: false,
       loader: { '.css': 'text' },
       banner: { js: banner },
+      // the version of package.json in the sources (UI version, CSS URL)
+      define: { __BYD_VERSION__: JSON.stringify(VERSION) },
       legalComments: 'none',
       drop: ['console','debugger'],
       logLevel: 'info',

@@ -152,12 +152,10 @@ Setter-Aufruf → Wert geändert? → JA → _markDirty() → _dirty=true + _sch
 
 ## Versionen synchron halten
 
-Bei manuellem Version-Bump diese Dateien aktualisieren:
-- `package.json` (Hauptquelle)
-- `ha/byd-battery-box-visualization.js` (`UI_VERSION`)
-- `components/battery-system.js` (CSS URL Parameter)
-
-**Das Build-Script liest die Version aus `package.json`!**
+Die Version steht nur in `package.json`. Das Build-Script setzt sie als
+`__BYD_VERSION__` ein (`UI_VERSION` in `ha/byd-battery-box-visualization.js`,
+CSS-URL in `components/battery-system.js`); ungebündelt steht dort `dev`.
+`test/version.test.js` prüft, dass keine Kopie der Version in den Quellen steht.
 
 ## Bekannte Probleme & Lösungen
 

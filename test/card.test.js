@@ -257,3 +257,11 @@ test('card: the demo data stay the same on further updates', async () => {
   assert.deepEqual(result, { same: true, shownSame: true, demo: 'demo' });
   await page.close();
 });
+
+test('card shows the version of package.json', async () => {
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
+  const page = await mount(load('new_hvs_1x5_en'));
+  const ui = await page.evaluate(() => window.card.shadowRoot.querySelector('byd-battery-system').getTower(1)._header._uiMeta);
+  assert.ok(ui.startsWith(`UI ${version}<br>`), ui);
+  await page.close();
+});

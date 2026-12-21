@@ -1,7 +1,9 @@
 // BYD Battery Box Visualization - BatterySystem (BMU level) container
 // Performance optimized: debounced rendering
 import './battery-tower.js';
-const cssUrl = new URL('../styles/battery.css?v=0.0.7', import.meta.url);
+// Version from package.json, set by the build (scripts/build.js)
+const cssVersion = typeof __BYD_VERSION__ !== 'undefined' ? __BYD_VERSION__ : 'dev';
+const cssUrl = new URL(`../styles/battery.css?v=${cssVersion}`, import.meta.url);
 
 const RENDER_DEBOUNCE_MS = 500; // 2 updates per second
 

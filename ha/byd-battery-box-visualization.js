@@ -7,7 +7,8 @@ import '../components/battery-module.js';
 import '../components/battery-stand.js';
 import { resolveEntities, towerIds as resolvedTowerIds, entityIds } from './entity-resolver.js';
 
-const UI_VERSION = '0.0.7';
+// Set from package.json by the build (scripts/build.js); 'dev' for the sources
+const UI_VERSION = typeof __BYD_VERSION__ !== 'undefined' ? __BYD_VERSION__ : 'dev';
 
 // Entities that may belong to the integration, watched while no box is found
 const RELEVANT_WITHOUT_BOX = /^sensor\.(bmu_|bms_|total_capacity|.*battery_management_(unit|system)_)/;
