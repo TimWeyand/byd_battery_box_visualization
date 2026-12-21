@@ -20,8 +20,8 @@ export class BatteryTower extends HTMLElement {
     this._displayUnit = 'mV';
     this._moduleView = 'detailed';
 
-    // Cache for data that arrives before modules are created
-    this._pendingData = {
+    // Last data, applied to modules created later
+    this._data = {
       voltage: null,
       histMax: null,
       histMin: null,
@@ -111,32 +111,25 @@ export class BatteryTower extends HTMLElement {
   // API required by spec
   setModules(n){
     const v = Math.max(2, Math.min(10, Number(n)||2));
-    if (this._modules !== v) {
-      this._modules = v;
-      // First module change: render immediately (synchronously) so modules are ready for data
-      // Subsequent changes: use debounced rendering for performance
-      if (!this._initialModulesSet) {
-        this._initialModulesSet = true;
-        this._dirty = true;
-        this._renderScheduled = true; // Prevent parallel render cycles
-        this._render();
-        this._renderScheduled = false;
-        this._lastRenderTime = performance.now();
-      } else {
-        this._markDirty();
-      }
-    }
+    // Also on the first call with the default of two modules: header and
+    // modules must exist right away, the caller sets their data next
+    if (this._modules === v && this._initialModulesSet) return;
+    this._modules = v;
+    this._initialModulesSet = true;
+    // Synchronous: the header and existing modules are kept with their data
+    this._render();
+    this._dirty = false;
   }
   getModulesCount(){ return this._modules; }
-  setVoltage(data){ this._pendingData.voltage = data; this._eachModuleData(data, (el, arr)=> el.setVoltage(arr)); }
-  setHistoryMaxVoltage(data){ this._pendingData.histMax = data; this._eachModuleData(data, (el, arr)=> el.setHistoryMaxVoltage(arr)); }
-  setHistoryMinVoltage(data){ this._pendingData.histMin = data; this._eachModuleData(data, (el, arr)=> el.setHistoryMinVoltage(arr)); }
+  setVoltage(data){ this._data.voltage = data; this._eachModuleData(data, (el, arr)=> el.setVoltage(arr)); }
+  setHistoryMaxVoltage(data){ this._data.histMax = data; this._eachModuleData(data, (el, arr)=> el.setHistoryMaxVoltage(arr)); }
+  setHistoryMinVoltage(data){ this._data.histMin = data; this._eachModuleData(data, (el, arr)=> el.setHistoryMinVoltage(arr)); }
   setChartMaxVoltage(v){ this._chartV.max = Number(v)||this._chartV.max; this._moduleEls.forEach(m=>m.setChartMaxVoltage(this._chartV.max)); }
   setChartMinVoltage(v){ this._chartV.min = Number(v)||this._chartV.min; this._moduleEls.forEach(m=>m.setChartMinVoltage(this._chartV.min)); }
-  setTemperature(data){ this._pendingData.temps = data; this._eachModuleData(data, (el, arr)=> el.setTemperature(arr)); }
+  setTemperature(data){ this._data.temps = data; this._eachModuleData(data, (el, arr)=> el.setTemperature(arr)); }
   setChartMaxTemperature(v){ this._chartT.max = Number(v)||this._chartT.max; this._moduleEls.forEach(m=>m.setChartMaxTemperature(this._chartT.max)); }
   setChartMinTemperature(v){ this._chartT.min = Number(v)||this._chartT.min; this._moduleEls.forEach(m=>m.setChartMinTemperature(this._chartT.min)); }
-  setCellBallancing(data){ this._pendingData.balancing = data; this._eachModuleData(data, (el, arr)=> el.setCellBallancing(arr)); }
+  setCellBallancing(data){ this._data.balancing = data; this._eachModuleData(data, (el, arr)=> el.setCellBallancing(arr)); }
   setStateOfCharge(v){ this._header?.setStateOfCharge(v); }
   setStateOfHealth(v){ this._header?.setStateOfHealth(v); }
   setEfficiency(v){}
@@ -173,43 +166,45 @@ export class BatteryTower extends HTMLElement {
     }
   }
 
+  // Builds header and stand once; adds or removes modules. Existing elements
+  // keep their data (a rebuild lost everything set before it)
   _render(){
     const r = this.shadowRoot; if (!r) return;
-    r.innerHTML = `
-      <div class="battery-tower">
-        <byd-battery-header></byd-battery-header>
-        <div class="modules"></div>
-        <byd-battery-stand></byd-battery-stand>
-      </div>
-    `;
-    this._header = r.querySelector('byd-battery-header');
-    this._header.addEventListener('toggle-view', (e)=>{ e.detail.view==='temperature'?this.showTemperature():this.showVoltage(); });
-    this._header.addEventListener('toggle-unit', (e)=>{ this.setDisplayUnit(e.detail?.unit); });
-    this._header.addEventListener('toggle-module-view', (e)=>{ this.setModuleView(e.detail?.mode); });
+    if (!this._header){
+      r.innerHTML = `
+        <div class="battery-tower">
+          <byd-battery-header></byd-battery-header>
+          <div class="modules"></div>
+          <byd-battery-stand></byd-battery-stand>
+        </div>
+      `;
+      this._header = r.querySelector('byd-battery-header');
+      this._header.addEventListener('toggle-view', (e)=>{ e.detail.view==='temperature'?this.showTemperature():this.showVoltage(); });
+      this._header.addEventListener('toggle-unit', (e)=>{ this.setDisplayUnit(e.detail?.unit); });
+      this._header.addEventListener('toggle-module-view', (e)=>{ this.setModuleView(e.detail?.mode); });
+      this._grid = r.querySelector('.modules');
+    }
 
-    const grid = r.querySelector('.modules');
-    grid.innerHTML = '';
-    this._moduleEls = [];
     const count = this._modules;
-    for (let i=0;i<count;i++){
+    while (this._moduleEls.length > count) this._moduleEls.pop().remove();
+    while (this._moduleEls.length < count){
       const m = document.createElement('byd-battery-module');
-      m.name = `BMS ${this._index}.${i+1}`;
+      m.name = `BMS ${this._index}.${this._moduleEls.length+1}`;
       m.setChartMinVoltage(this._chartV.min); m.setChartMaxVoltage(this._chartV.max);
       m.setChartMinTemperature(this._chartT.min); m.setChartMaxTemperature(this._chartT.max);
       m.setDisplayUnit?.(this._displayUnit);
       m.setModuleView?.(this._moduleView);
-      grid.appendChild(m);
+      if (this._view === 'temperature') m.showTemperature?.();
+      this._grid.appendChild(m);
       this._moduleEls.push(m);
     }
 
-    // Apply any pending data that arrived before modules were created
-    if (this._pendingData.voltage) this._eachModuleData(this._pendingData.voltage, (el, arr) => el.setVoltage(arr));
-    if (this._pendingData.histMax) this._eachModuleData(this._pendingData.histMax, (el, arr) => el.setHistoryMaxVoltage(arr));
-    if (this._pendingData.histMin) this._eachModuleData(this._pendingData.histMin, (el, arr) => el.setHistoryMinVoltage(arr));
-    if (this._pendingData.balancing) this._eachModuleData(this._pendingData.balancing, (el, arr) => el.setCellBallancing(arr));
-    if (this._pendingData.temps) this._eachModuleData(this._pendingData.temps, (el, arr) => el.setTemperature(arr));
-    // Clear pending data after applying to prevent stale data on re-render
-    this._pendingData = { voltage: null, histMax: null, histMin: null, balancing: null, temps: null };
+    // Apply the last data (modules ignore values that did not change)
+    if (this._data.voltage) this._eachModuleData(this._data.voltage, (el, arr) => el.setVoltage(arr));
+    if (this._data.histMax) this._eachModuleData(this._data.histMax, (el, arr) => el.setHistoryMaxVoltage(arr));
+    if (this._data.histMin) this._eachModuleData(this._data.histMin, (el, arr) => el.setHistoryMinVoltage(arr));
+    if (this._data.balancing) this._eachModuleData(this._data.balancing, (el, arr) => el.setCellBallancing(arr));
+    if (this._data.temps) this._eachModuleData(this._data.temps, (el, arr) => el.setTemperature(arr));
   }
 }
 
