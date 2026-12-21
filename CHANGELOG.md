@@ -6,6 +6,7 @@
 - **Performance**: A module writes only the cell styles that changed. Before, every render reset and animated all bars of the module (transition off, previous value, next frame new value), also when only the temperatures changed; the bars jumped back and animated again. Load test (2 towers × 5 modules × 32 cells, all cells changing twice a second): style and layout time −24 %.
 - **Performance**: Product names come from the devices the frontend has loaded already (`hass.devices`, `hass.entities`); the device registry is fetched only where they are missing.
 - **Performance**: The header writes only values that changed and renders only when its information changed; capacity, ETA and product name no longer replace their text on every update, and the width of the header is read only when the capacity changed. The card reads the BMU sensors once per render.
+- **Fix**: The demo data (card preview, no entities found) are made once instead of on every update, so the preview no longer flickers.
 - **Tests**: Automated tests of the entity discovery and the card (`npm test`), run in CI.
 
 ## 0.0.6 — Performance, CI/CD & Memory Management

@@ -475,7 +475,13 @@ class BYDBatteryBoxVisualization extends HTMLElement {
   }
 
   _demoTower(id){
-    // simple fake data for test usage in HA preview
+    // simple fake data for test usage in HA preview; made once, so the
+    // preview does not change on every update of Home Assistant
+    this._demo = this._demo || {};
+    return this._demo[id] || (this._demo[id] = this._makeDemoTower(id));
+  }
+
+  _makeDemoTower(id){
     const modules = 3;
     const cellsPerModule = 32;
     const voltage = Array.from({length:modules}, ()=> Array.from({length:cellsPerModule}, ()=> 3300 + Math.round(Math.random()*80)) );

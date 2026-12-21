@@ -240,3 +240,20 @@ test('card: an update without changes of the shown values changes nothing in the
   assert.equal(result.bmuCalls, result.renders);
   await page.close();
 });
+
+test('card: the demo data stay the same on further updates', async () => {
+  const page = await mount({ entities: [], devices: [], states: { 'sensor.other': { state: '1', attributes: {} } } });
+  const result = await page.evaluate(async () => {
+    const card = window.card;
+    const first = JSON.stringify(card._discoverTowers());
+    for (let i = 0; i < 6; i++) card.hass = window.makeHass({ 'sensor.other': { state: String(i), attributes: {}, last_updated: String(i) } });
+    await new Promise((r) => setTimeout(r, 700));
+    const cells = () => [...card.shadowRoot.querySelector('byd-battery-system').getTower(1)._moduleEls].map((m) => m._voltage.join());
+    const shown = cells();
+    card.hass = window.makeHass({ 'sensor.other': { state: 'x', attributes: {}, last_updated: 'x' } });
+    await new Promise((r) => setTimeout(r, 700));
+    return { same: first === JSON.stringify(card._discoverTowers()), shownSame: JSON.stringify(shown) === JSON.stringify(cells()), demo: card._discoverTowers()[0].bmsVersion };
+  });
+  assert.deepEqual(result, { same: true, shownSame: true, demo: 'demo' });
+  await page.close();
+});
