@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "test": "node --test test/*.test.js"
   },
   "devDependencies": {
     "esbuild": "^0.21.5"

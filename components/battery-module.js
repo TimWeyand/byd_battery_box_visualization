@@ -547,6 +547,10 @@ export class BatteryModule extends HTMLElement {
 
   _updateDetailedValues(values, len, isTemp, toH, formatVal, fudgeDown, min, max, axis){
     if (!this._dom || !this._cellElements.length) return;
+    // Write only what changed: every write of a style makes the browser
+    // compute styles and layout of the module again
+    const setStyle = (node, prop, value)=>{ if (node.style[prop] !== value) node.style[prop] = value; };
+    const setClass = (node, value)=>{ if (node.className !== value) node.className = value; };
 
     const d = this._dom;
     d.nameEl.textContent = this._name || '';
@@ -564,15 +568,16 @@ export class BatteryModule extends HTMLElement {
         if (Number.isFinite(hm)) vMin = hm;
         if (Number.isFinite(hM)) vMax = hM;
 
+        const isBal = !!(this._balancing && (this._balancing[i]===true || this._balancing[i]===1));
+
         // Update bottom cap
         if (el.bottomCap) {
-          const isBal = this._balancing && (this._balancing[i]===true || this._balancing[i]===1);
-          el.bottomCap.className = 'bar ' + (isBal ? 'bluecap' : 'greencap');
+          setClass(el.bottomCap, 'bar ' + (isBal ? 'bluecap' : 'greencap'));
           if (Number.isFinite(vMin) && vMin > min){
-            el.bottomCap.style.height = toH(vMin) + '%';
-            el.bottomCap.style.display = '';
+            setStyle(el.bottomCap, 'height', toH(vMin) + '%');
+            setStyle(el.bottomCap, 'display', '');
           } else {
-            el.bottomCap.style.display = 'none';
+            setStyle(el.bottomCap, 'display', 'none');
           }
         }
 
@@ -583,26 +588,40 @@ export class BatteryModule extends HTMLElement {
             const hCellMax = toH(vMax);
             const postH = Math.max(0, hCellMax - hCurLocal);
             if (postH > 0){
-              el.maxCap.style.bottom = hCurLocal + '%';
-              el.maxCap.style.height = postH + '%';
-              el.maxCap.style.display = '';
+              setStyle(el.maxCap, 'bottom', hCurLocal + '%');
+              setStyle(el.maxCap, 'height', postH + '%');
+              setStyle(el.maxCap, 'display', '');
             } else {
-              el.maxCap.style.display = 'none';
+              setStyle(el.maxCap, 'display', 'none');
             }
           } else {
-            el.maxCap.style.display = 'none';
+            setStyle(el.maxCap, 'display', 'none');
           }
         }
 
         // Balancing class
-        const isBal = this._balancing && (this._balancing[i]===true || this._balancing[i]===1);
-        el.cell.classList.toggle('balancing', isBal);
+        if (el.balancing !== isBal){
+          el.cell.classList.toggle('balancing', isBal);
+          el.balancing = isBal;
+        }
       }
 
       // Update current bar
       const hCur = toH(v);
       const hMin = toH(vMin - fudgeDown);
       const heightPct = Math.max(0, hCur - hMin);
+
+      const bottom = hMin + '%', height = heightPct + '%';
+      if (el.cur.style.bottom === bottom && el.cur.style.height === height) continue;
+
+      // Shown before: the transition of the stylesheet animates to the new
+      // values. A new element starts at the last values, as before a rebuild.
+      if (el.shown){
+        el.cur.style.bottom = bottom;
+        el.cur.style.height = height;
+        continue;
+      }
+      el.shown = true;
 
       const last = isTemp ? this._last.temp[i] : this._last.voltage[i];
       const hasPrev = last !== undefined && !Number.isNaN(Number(last));
