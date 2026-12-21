@@ -120,6 +120,8 @@ Bei 8 Modulen wurden ~48 volle DOM-Rebuilds pro HA-Update ausgeführt (jeder Set
 4. **Wert-Vergleiche**: Setter prüfen ob sich Daten wirklich geändert haben
 5. **disconnectedCallback**: Proper Cleanup gegen Memory Leaks
 
+6. **Nur Geändertes schreiben** (`battery-module.js`): Zellen-Styles und -Klassen werden nur bei geändertem Wert gesetzt; Balken animieren über die Transition aus `battery.css`
+
 ### Render-Flow
 ```
 Setter-Aufruf → Wert geändert? → JA → _markDirty() → _dirty=true + _scheduleRender()
